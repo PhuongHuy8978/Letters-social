@@ -24,15 +24,21 @@ function App() {
     { id: 5, name: "Nguyễn Lan", avatar: Lan }
   ];
 
-  function handleLike(id) {
-    setPosts(prev =>
-      prev.map(post =>
-        post.id === id
-          ? { ...post, likes: post.likes + 1 }
-          : post
-      )
-    );
-  }
+function handleLike(id) {
+  setPosts(prev =>
+    prev.map(post =>
+      post.id === id
+        ? {
+            ...post,
+            liked: !post.liked,
+            likes: post.liked
+              ? post.likes - 1
+              : post.likes + 1
+          }
+        : post
+    )
+  );
+}
 
   useEffect(() => {
     document.title = `Letters Social - ${posts.length} bài viết`;
@@ -67,7 +73,7 @@ function App() {
 
           </div>
 
-\          <div className="friends-section">
+        <div className="friends-section">
 
             <div className="friends-title">
               <h3>♡ Bạn bè</h3>
