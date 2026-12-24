@@ -838,3 +838,33 @@ button:active { transform: scale(0.96); }
   font-size: 14px;
   font-weight: bold;
 }
+.api-loading {
+  background: #fff0f5;
+  color: #b94f79;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  text-align: center;
+}
+
+.form-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.post-card .api-avatar {
+  display: grid;
+  place-items: center;
+  color: #b94f79;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.create-post button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

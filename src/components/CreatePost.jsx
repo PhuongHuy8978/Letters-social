@@ -5,25 +5,39 @@ function CreatePost({ avatar, onAddPost }) {
   const [category, setCategory] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState("");
+const handleSubmit = async (event) => {
+  event.preventDefault();
+  setSuccess("");
 
-    if (!content.trim()) {
-      setError("Vui lòng nhập nội dung bài viết!");
-      return;
-    }
+  if (submitting) return;
 
-    if (!category) {
-      setError("Vui lòng chọn chủ đề!");
-      return;
-    }
+  if (!content.trim()) {
+    setError("Vui lòng nhập nội dung bài viết!");
+    return;
+  }
 
-    onAddPost(content.trim(), category);
+  if (!category) {
+    setError("Vui lòng chọn chủ đề!");
+    return;
+  }
+
+  try {
+    setSubmitting(true);
+    setError("");
+
+    await onAddPost(content.trim(), category);
 
     setContent("");
     setCategory("");
-    setError("");
-  };
+    setSuccess("Đăng bài viết thành công!");
+  } catch (error) {
+    setError(error.message);
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <form className="create-post" onSubmit={handleSubmit}>
@@ -56,10 +70,14 @@ function CreatePost({ avatar, onAddPost }) {
         <p className="form-error">{error}</p>
       )}
 
-      <button type="submit">
-        + Đăng bài viết
+      {success && (
+        <p className="form-success">{success}</p>
+      )}
+
+      <button type="submit" disabled={submitting}>
+        {submitting ? "Đang đăng bài..." : "+ Đăng bài viết"}
       </button>
-    </form>
+      </form>
   );
 }
 

@@ -59,11 +59,17 @@ function PostCard({ post, onLike, onComment }) {
       {/* HEADER */}
       <div className="post-header">
 
-        <img
-          className="post-avatar"
-          src={avatarImages[post.author]}
-          alt={post.author}
-        />
+{avatarImages[post.author] ? (
+  <img
+    className="post-avatar"
+    src={avatarImages[post.author]}
+    alt={post.author}
+  />
+) : (
+  <span className="post-avatar api-avatar">
+    API
+  </span>
+)}
 
         <div className="post-user-info">
           <strong>{post.author}</strong>

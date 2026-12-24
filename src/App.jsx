@@ -9,6 +9,7 @@ import MessageList from "./components/MessageList";
 import ProfileCard from "./components/ProfileCard";
 import { initialPosts } from "./data/posts";
 import CreatePost from "./components/CreatePost";
+import { getPosts, createPost } from "./services/postService";
 
 import Huy from "./assets/images/Huy.png";
 import Anh from "./assets/images/Anh.png";
@@ -19,6 +20,8 @@ import Lan from "./assets/images/Lan.png";
 
 function App() {
   const [posts, setPosts] = useState(initialPosts);
+  const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState("");
   const [showFeed, setShowFeed] = useState(true);
   const [searchText, setSearchText] = useState("");
   const [showMyPosts, setShowMyPosts] = useState(false);
@@ -59,26 +62,29 @@ function App() {
       { id: 501, text: "Chúc một ngày tốt lành 🌷", sender: "friend", time: "Hôm qua" }
     ]
   });
-  const handleAddPost = (content, category) => {
-    const newPost = {
-      id: Date.now(),
-      author: "Nguyễn Lê Phương Huy",
-      time: new Date().toLocaleTimeString("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit"
-      }),
-      content: content,
-      category: category,
-      likes: 0,
-      liked: false,
-      reaction: null,
-      commentList: []
-    };
+const handleAddPost = async (content, category) => {
+  const data = await createPost(content, category);
 
-      setPosts(prev => [newPost, ...prev]);
-      setSearchText("");
-    setSelectedCategory("all");
+  const newPost = {
+    id: crypto.randomUUID(),
+    apiId: data.id,
+    author: "Nguyễn Lê Phương Huy",
+    time: new Date().toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit"
+    }),
+    content: data.body,
+    category: category,
+    likes: 0,
+    liked: false,
+    reaction: null,
+    commentList: []
   };
+
+  setPosts(prev => [newPost, ...prev]);
+  setSearchText("");
+  setSelectedCategory("all");
+};
   const handleLike = (id, reactionType) => {
     setPosts(prev =>
       prev.map(post => {
@@ -137,6 +143,12 @@ function App() {
   }));
 };
 const displayedPosts = posts.filter(post => {
+  if (
+  post.category === "API mẫu" &&
+  selectedCategory !== "API mẫu"
+) {
+  return false;
+}
   const isMyPost =
     post.author === "Nguyễn Lê Phương Huy";
 
@@ -167,6 +179,31 @@ const displayedPosts = posts.filter(post => {
     document.title = `Letters Social - ${posts.length} bài viết`;
   }, [posts.length]);
 
+  useEffect(() => {
+  const controller = new AbortController();
+
+  const fetchPosts = async () => {
+    try {
+      const data = await getPosts(controller.signal);
+
+      if (!controller.signal.aborted) {
+        console.log("Dữ liệu GET từ REST API:", data);
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        setApiError(error.message);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  };
+
+  fetchPosts();
+
+  return () => controller.abort();
+}, []);
   const activeFriend = friends.find(friend => friend.id === selectedChat);
   const activeConversation = selectedChat !== null
     ? conversations[selectedChat] || []
@@ -286,6 +323,20 @@ const displayedPosts = posts.filter(post => {
     <option value="Đời sống">Đời sống</option>
   </select>
 </div>
+{loading ? (
+  <p className="api-loading">
+    Đang tải bài viết từ API...
+  </p>
+) : apiError ? (
+  <p className="form-error">
+    {apiError}
+  </p>
+) : (
+  <p className="form-success">
+    Kết nối REST API thành công!
+  </p>
+)}
+
 <NewsFeed
   posts={displayedPosts}
   onLike={handleLike}
