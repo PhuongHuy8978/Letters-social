@@ -1,4 +1,4 @@
-function ProfileCard({ avatar, friendCount }) {
+function ProfileCard({ profile, friendCount }) {
   return (
     <section className="profile-card">
       <div className="cover-photo">
@@ -7,11 +7,11 @@ function ProfileCard({ avatar, friendCount }) {
       <div className="profile-info">
         <div className="avatar-wrapper">
           <div className="profile-avatar">
-            <img src={avatar} alt="Ảnh đại diện Huy" />
+            <img src={profile.avatar} alt={`Ảnh đại diện ${profile.name}`} />
           </div>
         </div>
         <div className="profile-details">
-          <h2>Huy <span>♡</span></h2>
+          <h2>{profile.name} <span>♡</span></h2>
           <p>🌷 Sinh viên - Ứng dụng Web</p>
           <span>{friendCount} bạn bè</span>
         </div>

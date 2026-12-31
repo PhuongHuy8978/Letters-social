@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { getHashtags } from "../utils/hashtags";
 
 import Anh from "../assets/images/Anh.png";
 import Bao from "../assets/images/Bao.png";
@@ -26,7 +27,8 @@ const reactions = [
   { type: "angry", emoji: "😡", label: "Phẫn nộ" },
 ];
 
-function PostCard({ post, onLike, onComment }) {
+function PostCard({ post, onLike, onComment, onHashtagClick }) {
+  const hashtags = getHashtags(post);
   const [showReactions, setShowReactions] = useState(false);
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState("");
@@ -97,6 +99,29 @@ function PostCard({ post, onLike, onComment }) {
           </button>
         )}
       </div>
+
+      {hashtags.length > 0 && (
+        <div className="post-hashtags" aria-label="Hashtag của bài viết">
+          {hashtags.map(tag => (
+            <button type="button" key={tag} onClick={() => onHashtagClick(tag)}
+              aria-label={`Tìm bài viết có hashtag ${tag}`}>
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {post.location && (
+        <p className="post-location">
+          <a
+            href={`https://www.openstreetmap.org/?mlat=${post.location.lat}&mlon=${post.location.lng}#map=16/${post.location.lat}/${post.location.lng}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 {post.location.name} · {post.location.lat.toFixed(5)}, {post.location.lng.toFixed(5)}
+          </a>
+        </p>
+      )}
 
       {/* STATS */}
       <div className="post-stats">

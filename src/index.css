@@ -868,3 +868,13 @@ button:active { transform: scale(0.96); }
   opacity: 0.6;
   cursor: not-allowed;
 }
+.profile-switcher { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; margin-bottom: 16px; background: #fff4f8; border: 1px solid #eed2df; border-radius: 12px; }
+.profile-switcher label { font-weight: 600; color: #a54670; }
+.profile-switcher select { flex: 1; min-width: 0; max-width: 100%; padding: 10px; border: 1px solid #eed2df; border-radius: 8px; background: white; color: #6f4055; font: inherit; }
+ .post-location-picker { margin: 14px 0; }
+ .post-location { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; background: #fff4f8; border-radius: 10px; overflow-wrap: anywhere; }
+ .post-location a { color: #a54670; }
+.post-hashtags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.post-hashtags button { border: 1px solid #eed2df; border-radius: 16px; padding: 5px 10px; background: #fff4f8; color: #a54670; font: inherit; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
+.post-hashtags button:hover { background: #fce3ee; }
+.post-hashtags button:focus-visible { outline: 2px solid #a54670; outline-offset: 2px; }

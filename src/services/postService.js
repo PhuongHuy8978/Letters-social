@@ -27,7 +27,7 @@ export async function getPosts(signal) {
 }
 
 // POST: Gửi bài viết mới
-export async function createPost(content, category) {
+export async function createPost(content, category, location = null, userId = 6) {
   const response = await fetch(API_URL, {
     method: "POST",
     headers: {
@@ -36,7 +36,8 @@ export async function createPost(content, category) {
     body: JSON.stringify({
       title: category,
       body: content,
-      userId: 1
+      userId,
+      location
     })
   });
 

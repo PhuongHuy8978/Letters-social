@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import PostCard from "./PostCard";
 
-function NewsFeed({ posts, onLike,onComment }) {
+function NewsFeed({ posts, onLike, onComment, onHashtagClick }) {
   useEffect(() => {
     console.log("NewsFeed: effect setup");
 
@@ -23,6 +23,7 @@ function NewsFeed({ posts, onLike,onComment }) {
             post={post}
             onLike={onLike}
             onComment={onComment}
+            onHashtagClick={onHashtagClick}
           />
         ))
       ) : (
